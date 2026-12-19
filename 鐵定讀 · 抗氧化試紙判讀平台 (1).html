@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>鐵定讀 · 抗氧化試紙判讀平台</title>
+<meta name="claude:search" content="拍照或上傳水楊酸鐵試紙照片，自動讀取褪色程度並換算還原力當量（以維他命C計）的行動網頁。可把食品包裝與結果存入資料庫，計算平均、標準差與 Z 分數，定位市面抗氧化食品。類似色卡比色、試紙判讀 App。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--tx:#2a2540;--mu:#6b6785;--pr:#6b3fa0;--pr2:#f1e9fa;--wn:#9b2848;--bd:#e4dcef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171424;--card:#221e35;--tx:#eeeaf8;--mu:#a9a3c4;--pr:#b48ae8;--pr2:#2e2848;--wn:#ee7c9c;--bd:#3a3358}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;max-width:560px;margin:auto;padding:12px 14px 80px}
+h1{font-size:20px;margin:6px 0 2px}.sub{color:var(--mu);font-size:13px;margin:0 0 12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font-size:15px}
+.tabs button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 8px}
+.seg{display:flex;gap:6px;margin-bottom:8px}.seg label{flex:1;text-align:center;padding:9px 4px;border:1px solid var(--bd);border-radius:10px;font-size:14px}
+.seg input{display:none}.seg input:checked+span{font-weight:700;color:var(--pr)}.seg label:has(input:checked){background:var(--pr2);border-color:var(--pr)}
+input[type=text],select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px;margin-bottom:8px}
+.pick{display:flex;gap:8px}.pick label{flex:1;position:relative;text-align:center;padding:12px 4px;border-radius:12px;background:var(--pr2);color:var(--pr);font-weight:600;font-size:14px}
+.pick input{position:absolute;inset:0;opacity:0;width:100%}
+.prev{display:flex;gap:8px;margin-top:8px}.prev div{flex:1;font-size:12px;color:var(--mu);text-align:center}
+.prev img{width:100%;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--bd);background:var(--pr2)}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;background:var(--pr);color:#fff;font-size:17px;font-weight:700}
+.btn:disabled{opacity:.4}.ghost{background:var(--pr2);color:var(--pr);margin-top:8px}
+.big{font-size:38px;font-weight:800;color:var(--pr);line-height:1.1}.row{display:flex;gap:10px}.row>div{flex:1;background:var(--pr2);border-radius:12px;padding:10px;text-align:center;font-size:13px;color:var(--mu)}.row b{display:block;font-size:20px;color:var(--tx)}
+.bar{height:14px;background:var(--pr2);border-radius:8px;position:relative;margin:10px 0 4px}.bar i{position:absolute;top:-3px;width:4px;height:20px;background:var(--wn);border-radius:2px}.bar u{position:absolute;top:0;height:14px;background:var(--pr);opacity:.35;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid var(--bd);text-align:left}th{color:var(--mu);font-weight:500;font-size:12px}
+.item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}.item img{width:48px;height:48px;border-radius:8px;object-fit:cover;background:var(--pr2)}.item .m{flex:1;font-size:14px}.item small{color:var(--mu)}.tag{font-size:11px;background:var(--pr2);color:var(--pr);padding:1px 7px;border-radius:8px}
+.note{font-size:12px;color:var(--mu)}.hide{display:none}.x{border:0;background:none;color:var(--mu);font-size:18px}
+</style>
+</head>
+<body>
+<h1>🧪 鐵定讀</h1>
+<p class="sub">水楊酸鐵試紙 · 拍照讀值 · 抗氧化食品大數據庫</p>
+<div class="tabs"><button class="on" data-t="a">檢測</button><button data-t="b">資料庫</button><button data-t="c">統計定位</button></div>
+
+<section id="a">
+ <div class="card"><h2>① 選擇試劑</h2>
+  <div class="seg"><label><input type="radio" name="rg" value="wine" checked><span>酒紅試劑（SSA）</span></label><label><input type="radio" name="rg" value="purple"><span>紫色試劑（SA）</span></label></div>
+  <input type="text" id="nm" placeholder="食品名稱，例如：柳橙汁">
+  <select id="cat"><option>果汁</option><option>茶飲</option><option>保健食品</option><option>蔬果</option><option>其他</option></select>
+  <div class="pick"><label>📦 拍／傳包裝<input type="file" id="fp" accept="image/*" capture="environment"></label></div>
+ </div>
+ <div class="card"><h2>② 拍攝試紙</h2>
+  <div class="pick"><label>⚪ 未反應對照<input type="file" id="f0" accept="image/*" capture="environment"></label><label>🧫 反應後試紙<input type="file" id="f1" accept="image/*" capture="environment"></label></div>
+  <p class="note" id="bnote">對照只需拍一次，系統會記住；也可從相簿上傳。試紙請置於白紙上、光線均勻，並盡量填滿畫面中央。</p>
+  <div class="prev"><div><img id="p0" alt=""><span>對照</span></div><div><img id="p1" alt=""><span>反應後</span></div><div><img id="pp" alt=""><span>包裝</span></div></div>
+  <button class="btn" id="go" style="margin-top:12px" disabled>讀取數值</button>
+ </div>
+ <div class="card hide" id="res"><h2>③ 結果</h2>
+  <div class="big" id="r1">–</div><div class="note">褪色率（越高＝抗氧化力越強）</div>
+  <div class="row" style="margin-top:10px"><div>還原力當量（以維他命C計）<b id="r2">–</b></div><div>等效 0.01M 用量<b id="r3">–</b></div></div>
+  <div id="pos" style="margin-top:12px"></div>
+  <button class="btn ghost" id="save">＋ 存入資料庫</button>
+  <p class="note">以手機影像綠色通道換算吸光度，並套用簡報標準曲線（酒紅 y = −0.003912x + 1.0004；紫色 y = −0.002x + 0.953）。屬篩檢估計值，非精密定量。</p><p class="note" style="color:var(--wn)">⚠ 干擾提醒：檸檬酸、蘋果酸、酒石酸等有機酸與部分醣類會螯合 Fe³⁺，同樣使試紙褪色，因此數值代表整體「還原＋螯合」效果，不等於純維他命C含量。褪色率、µL、µg 皆由同一個吸光度換算，並非獨立測量。</p>
+ </div>
+</section>
+
+<section id="b" class="hide"><div class="card"><h2>民眾上傳紀錄 <span class="tag" id="cnt"></span></h2><div id="list"></div><button class="btn ghost" id="clr">清除我的紀錄</button><p class="note">示範版：資料暫存在本機瀏覽器；正式版將上傳至共用雲端資料庫。</p></div></section>
+
+<section id="c" class="hide"><div class="card"><h2>各類別統計（平均 ± 標準差）</h2><select id="sr"><option value="wine">酒紅試劑</option><option value="purple">紫色試劑</option></select><div id="st"></div></div>
+<div class="card"><h2>排行（褪色率）</h2><div id="rk"></div></div></section>
+
+<script>
+const $=s=>document.querySelector(s),KEY='ironstrip.v1';
+const CAL={wine:{s:.003912,a0:1.0004},purple:{s:.002,a0:.953}};
+const seed=[['葡萄汁',17.4,8.2],['柳橙汁',50.8,31.0],['蘋果汁',15.1,13.6]];
+let db=[],base=null,imgs={};
+try{db=JSON.parse(localStorage.getItem(KEY)||'[]');base=JSON.parse(localStorage.getItem(KEY+'.b')||'null')}catch(e){}
+function seedRows(){let r=[];seed.forEach(([n,w,p])=>{r.push({n:n+'（簡報實驗）',c:'果汁',r:'wine',f:w,seed:1});r.push({n:n+'（簡報實驗）',c:'果汁',r:'purple',f:p,seed:1})});return r}
+const all=()=>seedRows().concat(db);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('儲存空間不足，已略過縮圖')}};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['a','b','c'].forEach(i=>$('#'+i).classList.toggle('hide',i!==b.dataset.t));render()});
+function load(file){return new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.src=URL.createObjectURL(file)})}
+function thumb(im,w){const k=w/Math.max(im.width,im.height),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.6)}
+function meanG(im){const c=document.createElement('canvas'),S=200;c.width=c.height=S;const x=c.getContext('2d');const m=Math.min(im.width,im.height)*.4;x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);const d=x.getImageData(0,0,S,S).data;let g=0,n=0;for(let i=0;i<d.length;i+=4){g+=d[i+1];n++}return g/n}
+const A=g=>-Math.log10(Math.max(g,1)/255);
+async function pick(id,key,prev,keepBase){const f=$(id).files[0];if(!f)return;const im=await load(f);imgs[key]={g:meanG(im),t:thumb(im,120)};$(prev).src=imgs[key].t;if(key==='b'){base={g:imgs.b.g,t:imgs.b.t};try{localStorage.setItem(KEY+'.b',JSON.stringify(base))}catch(e){}}chk()}
+$('#f0').onchange=()=>pick('#f0','b','#p0');$('#f1').onchange=()=>pick('#f1','s','#p1');$('#fp').onchange=()=>pick('#fp','p','#pp');
+function chk(){if(base&&!imgs.b){$('#p0').src=base.t;$('#bnote').textContent='已沿用上次的對照試紙；如光線改變，請重新拍攝對照。'}$('#go').disabled=!((imgs.b||base)&&imgs.s)}
+chk();
+let cur=null;
+$('#go').onclick=()=>{const g0=(imgs.b||base).g,g1=imgs.s.g,rg=document.querySelector('[name=rg]:checked').value,k=CAL[rg];
+ const a0=A(g0),a1=A(g1);let fade=Math.max(0,Math.min(100,(a0-a1)/a0*100)),ul=Math.max(0,(a0-a1)/(k.s*a0/k.a0));
+ const ug=ul*1.761;cur={n:$('#nm').value.trim()||'未命名樣品',c:$('#cat').value,r:rg,f:+fade.toFixed(1),u:+ug.toFixed(0),ul:+ul.toFixed(0),t:imgs.s.t,p:imgs.p&&imgs.p.t,d:Date.now()};
+ // fade is computed from darkness change; here the "a1 > a0" case means no fading
+ // note: a1<a0 means lighter = more fading
+ $('#r1').textContent=fade.toFixed(1)+' %';$('#r2').textContent=ug.toFixed(0)+' µg';$('#r3').textContent=ul.toFixed(0)+' µL';
+ $('#res').classList.remove('hide');$('#save').disabled=false;$('#save').textContent='＋ 存入資料庫';position();$('#res').scrollIntoView({behavior:'smooth'})};
+function stats(a){const n=a.length,m=a.reduce((s,x)=>s+x,0)/(n||1),sd=n>1?Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(n-1)):0;return{n,m,sd}}
+function position(){const a=all().filter(x=>x!==cur&&x.r===cur.r&&x.c===cur.c).map(x=>x.f),s=stats(a);let h='';
+ if(s.n<3||!s.sd){h='<p class="note">同類資料不足 3 筆，累積後即可顯示標準差定位。</p>'}else{const z=(cur.f-s.m)/s.sd,pc=a.filter(x=>x<=cur.f).length/a.length*100,L=v=>Math.max(0,Math.min(100,(v-(s.m-3*s.sd))/(6*s.sd)*100));
+ h=`<b>市面定位：${cur.c}類 Z = ${z.toFixed(2)}</b>（${z>1?'高於平均':z<-1?'低於平均':'接近平均'}，贏過 ${pc.toFixed(0)}%）<div class="bar"><u style="left:${L(s.m-s.sd)}%;width:${L(s.m+s.sd)-L(s.m-s.sd)}%"></u><i style="left:${L(cur.f)}%"></i></div><div class="note">淺紫帶＝平均 ± 1 SD（${s.m.toFixed(1)} ± ${s.sd.toFixed(1)}%，n=${s.n}）</div>`}
+ $('#pos').innerHTML=h}
+$('#save').onclick=()=>{if(db.some(x=>x.t===cur.t&&x.f===cur.f&&x.r===cur.r)){$('#save').textContent='已有相同樣品，未重複存入';$('#save').disabled=true;return}db.unshift(cur);save();$('#save').textContent='✓ 已存入';$('#save').disabled=true;position()};
+function render(){const L=$('#list');$('#cnt').textContent=db.length+' 筆';
+ L.innerHTML=db.length?db.map((x,i)=>`<div class="item"><img src="${x.p||x.t||''}" alt=""><div class="m">${esc(x.n)}<br><small>${x.c} · ${x.r==='wine'?'酒紅':'紫色'} · 褪色 ${x.f}%</small></div><button class="x" data-i="${i}">✕</button></div>`).join(''):'<p class="note">尚無紀錄，先到「檢測」拍一張吧。</p>';
+ L.querySelectorAll('.x').forEach(b=>b.onclick=()=>{db.splice(+b.dataset.i,1);save();render()});
+ const rg=$('#sr').value,rows=all().filter(x=>x.r===rg),cats=[...new Set(rows.map(x=>x.c))];
+ $('#st').innerHTML='<table><tr><th>類別</th><th>n</th><th>平均</th><th>SD</th></tr>'+cats.map(c=>{const s=stats(rows.filter(x=>x.c===c).map(x=>x.f));return`<tr><td>${c}</td><td>${s.n}</td><td>${s.m.toFixed(1)}%</td><td>${s.n>1?s.sd.toFixed(1):'–'}</td></tr>`}).join('')+'</table>';
+ const rk=rows.slice().sort((a,b)=>b.f-a.f),mx=Math.max(...rk.map(x=>x.f),1);
+ $('#rk').innerHTML=rk.map(x=>`<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${esc(x.n)}</span><span>${x.f}%</span></div><div class="bar" style="margin:3px 0"><u style="left:0;width:${x.f/mx*100}%;opacity:.7"></u></div></div>`).join('')}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#sr').onchange=render;$('#clr').onclick=()=>{if($('#clr').dataset.s){db=[];save();render();$('#clr').textContent='清除我的紀錄';delete $('#clr').dataset.s}else{$('#clr').dataset.s=1;$('#clr').textContent='再按一次確認清除'}};
+render();
+</script>
+</body>
+</html>
